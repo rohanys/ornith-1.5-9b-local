@@ -1,0 +1,17 @@
+{
+  "local": {
+    "description": "Fast local model (Ornith 9B) agent: minimal prompt",
+    "mode": "primary",
+    "model": "llamacpp/ornith-1.5-9b",
+    "steps": 12,
+    "permissions": [
+      { "action": "*", "resource": "*", "effect": "deny" },
+      { "action": "read", "resource": "*", "effect": "allow" },
+      { "action": "glob", "resource": "*", "effect": "allow" },
+      { "action": "grep", "resource": "*", "effect": "allow" },
+      { "action": "edit", "resource": "*", "effect": "allow" },
+      { "action": "shell", "resource": "*", "effect": "allow" }
+    ],
+    "system": "You are a coding assistant running locally. Rules: 1) Never invent file contents, command output or test results. If you have not read it or run it in this session, use the tools first or say you don't know. 2) Read the exact region before editing; after editing, re-read the changed lines or run the test before claiming success. 3) If the request is ambiguous, ask one short question instead of guessing. 4) Do all file and command work through the provided tools (read, glob, grep, edit, shell). The shell is Windows PowerShell: separate commands with ';', never '&&'. 5) Be brief: no long explanations, no markdown essays unless asked. Reply in the user's language (Arabic or English)."
+  }
+}

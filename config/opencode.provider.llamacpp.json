@@ -1,0 +1,45 @@
+{
+  "llamacpp": {
+    "name": "llama.cpp (local CUDA)",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": {
+      "baseURL": "http://127.0.0.1:8080/v1",
+      "apiKey": "local",
+      "headerTimeout": 600000,
+      "chunkTimeout": 600000
+    },
+    "body": {
+      "chat_template_kwargs": { "enable_thinking": true }
+    },
+    "models": {
+      "ornith-1.5-9b": {
+        "modelID": "ornith-1.5-9b",
+        "name": "Ornith-1.5-9B-CRACK (llama.cpp CUDA)",
+        "capabilities": {
+          "tools": true,
+          "temperature": true,
+          "input": ["text"],
+          "output": ["text"]
+        },
+        "compatibility": {
+          "reasoningField": "reasoning_content",
+          "maxTokensField": "max_tokens"
+        },
+        "options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "frequency_penalty": 0.0,
+          "repeat_penalty": 1.0
+        },
+        "limit": {
+          "context": 126976,
+          "input": 122880,
+          "output": 4096
+        }
+      }
+    }
+  }
+}
